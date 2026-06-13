@@ -43,7 +43,12 @@ public class Shop {
    * @return finished order
    */
   public Optional<Order> repair() {
-    throw new UnsupportedOperationException();
+    // Bonus (task 2.3): take the oldest pending order (FIFO head), "repair" it and move it to the
+    // completed orders. If there is nothing to repair, return an empty Optional.
+    Order o = pendingOrders.poll();
+    if (o == null) return Optional.empty();
+    completedOrders.add(o);
+    return Optional.of(o);
   }
 
   /**
@@ -56,6 +61,11 @@ public class Shop {
    * @return any finished order for given customer, {@code Optional.empty()} if none found
    */
   public Optional<Order> deliver(String c) {
-    throw new UnsupportedOperationException();
+    // Bonus (task 2.3): find any completed order of customer c, remove it from the completed orders
+    // and hand it back. If the customer has no completed order, return an empty Optional.
+    Optional<Order> found =
+        completedOrders.stream().filter(o -> o.getCustomer().equals(c)).findFirst();
+    found.ifPresent(completedOrders::remove);
+    return found;
   }
 }
